@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gospel Industry Coalition - Member Profile Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .form-content {
+            padding: 40px 30px;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            color: #1e3a8a;
+            margin: 30px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3b82f6;
+        }
+        
+        .section-title:first-child {
+            margin-top: 0;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .required {
+            color: #ef4444;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="url"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+        
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        input[type="url"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .checkbox-group,
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .checkbox-item,
+        .radio-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border: 2px solid #e5e7eb;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .checkbox-item:hover,
+        .radio-item:hover {
+            background-color: #f9fafb;
+            border-color: #3b82f6;
+        }
+        
+        .checkbox-item input[type="checkbox"],
+        .radio-item input[type="radio"] {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        
+        .checkbox-item label,
+        .radio-item label {
+            margin-bottom: 0;
+            cursor: pointer;
+            flex: 1;
+        }
+        
+        .locked-field {
+            background-color: #f3f4f6;
+            color: #6b7280;
+        }
+        
+        .note {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+        .submit-button {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+            margin-top: 30px;
+        }
+        
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(59, 130, 246, 0.4);
+        }
+        
+        .submit-button:active {
+            transform: translateY(0);
+        }
+        
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .form-content {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Gospel Industry Coalition</h1>
+            <p>Member Profile Form</p>
+        </div>
+        
+        <form class="form-content" id="memberProfileForm">
+            <!-- PERSONAL INFORMATION (Pre-filled/Locked) -->
+            <h2 class="section-title">Personal Information</h2>
+            
+            <div class="form-group">
+                <label for="firstName">First Name <span class="required">*</span></label>
+                <input type="text" id="firstName" name="firstName" class="locked-field" required readonly>
+                <div class="note">Pre-filled from membership registration</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="lastName">Last Name <span class="required">*</span></label>
+                <input type="text" id="lastName" name="lastName" class="locked-field" required readonly>
+                <div class="note">Pre-filled from membership registration</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email Address <span class="required">*</span></label>
+                <input type="email" id="email" name="email" class="locked-field" required readonly>
+                <div class="note">Hidden or locked from membership registration</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">Phone Number <span class="required">*</span></label>
+                <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="city">City <span class="required">*</span></label>
+                <input type="text" id="city" name="city" placeholder="Enter your city" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="state">State/Province <span class="required">*</span></label>
+                <input type="text" id="state" name="state" placeholder="Enter your state or province" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="country">Country <span class="required">*</span></label>
+                <input type="text" id="country" name="country" placeholder="Enter your country" required>
+            </div>
+            
+            <!-- PROFESSIONAL INFORMATION -->
+            <h2 class="section-title">Professional Information</h2>
+            
+            <div class="form-group">
+                <label for="organization">Organization/Church/Company Name</label>
+                <input type="text" id="organization" name="organization" placeholder="Enter your organization name">
+            </div>
+            
+            <div class="form-group">
+                <label for="jobTitle">Job Title/Position</label>
+                <input type="text" id="jobTitle" name="jobTitle" placeholder="Enter your job title">
+            </div>
+            
+            <div class="form-group">
+                <label>Primary Role <span class="required">*</span></label>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" id="role1" name="primaryRole" value="Role_Artist_Musician" required>
+                        <label for="role1">Artist / Musician</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="role2" name="primaryRole" value="Role_Choir_Director">
+                        <label for="role2">Choir Director</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="role3" name="primaryRole" value="Role_Producer_Arranger">
+                        <label for="role3">Producer / Arranger</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="role4" name="primaryRole" value="Role_Music_Executive_Label">
+                        <label for="role4">Music Executive / Label</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="role5" name="primaryRole" value="Role_Radio_Media">
+                        <label for="role5">Radio / Media</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="role6" name="primaryRole" value="Role_Church_Leadership">
+                        <label for="role6">Church Leadership</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="role7" name="primaryRole" value="Role_Educator_Academic">
+                        <label for="role7">Educator / Academic</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="role8" name="primaryRole" value="Role_Manager_Agent">
+                        <label for="role8">Manager / Agent</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="role9" name="primaryRole" value="Role_Nonprofit_Industry_Support">
+                        <label for="role9">Nonprofit / Industry Support</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="role10" name="primaryRole" value="Role_Other">
+                        <label for="role10">Other</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="website">Website/Social Media Link</label>
+                <input type="url" id="website" name="website" placeholder="https://www.example.com">
+            </div>
+            
+            <div class="form-group">
+                <label for="linkedin">LinkedIn Profile</label>
+                <input type="url" id="linkedin" name="linkedin" placeholder="https://www.linkedin.com/in/yourprofile">
+            </div>
+            
+            <!-- REFERRAL SOURCE -->
+            <h2 class="section-title">How Did You Hear About GIC?</h2>
+            
+            <div class="form-group">
+                <label>Referral Source <span class="required">*</span></label>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" id="source1" name="referralSource" value="Source_Friend_Colleague" required>
+                        <label for="source1">Friend or colleague</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="source2" name="referralSource" value="Source_GIC_Member">
+                        <label for="source2">GIC member</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="source3" name="referralSource" value="Source_Church_Ministry">
+                        <label for="source3">Church or ministry</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="source4" name="referralSource" value="Source_GIC_Event">
+                        <label for="source4">GIC event or meeting</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="source5" name="referralSource" value="Source_Social_Media">
+                        <label for="source5">Social media</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="source6" name="referralSource" value="Source_Email">
+                        <label for="source6">Email</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="source7" name="referralSource" value="Source_Website">
+                        <label for="source7">Website</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="source8" name="referralSource" value="Source_Radio_Podcast">
+                        <label for="source8">Radio or podcast</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="source9" name="referralSource" value="Source_Other">
+                        <label for="source9">Other</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="referralDetails">Please provide additional details (if applicable)</label>
+                <textarea id="referralDetails" name="referralDetails" placeholder="Tell us more about how you heard about GIC..."></textarea>
+            </div>
+            
+            <!-- COMMITTEE INTERESTS -->
+            <h2 class="section-title">Committee Interest</h2>
+            <p style="margin-bottom: 15px; color: #6b7280;">Select all committees you're interested in joining:</p>
+            
+            <div class="form-group">
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="committee1" name="committeeInterest" value="Committee_Programming">
+                        <label for="committee1">Programming & Events</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="committee2" name="committeeInterest" value="Committee_Education">
+                        <label for="committee2">Education & Professional Development</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="committee3" name="committeeInterest" value="Committee_Membership">
+                        <label for="committee3">Membership & Engagement</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="committee4" name="committeeInterest" value="Committee_Advocacy">
+                        <label for="committee4">Advocacy & Industry Standards</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="committee5" name="committeeInterest" value="Committee_Awards">
+                        <label for="committee5">Awards & Recognition</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="committee6" name="committeeInterest" value="Committee_Marketing">
+                        <label for="committee6">Marketing & Communications</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="committee7" name="committeeInterest" value="Committee_Youth">
+                        <label for="committee7">Youth & Emerging Leaders</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ENGAGEMENT & INTERESTS -->
+            <h2 class="section-title">Areas of Interest & Engagement</h2>
+            
+            <div class="form-group">
+                <label for="interests">What specific areas of gospel music are you most interested in?</label>
+                <textarea id="interests" name="interests" placeholder="e.g., Traditional Gospel, Contemporary Gospel, Worship Music, etc."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="expertise">What expertise or skills can you contribute to GIC?</label>
+                <textarea id="expertise" name="expertise" placeholder="Share your talents, knowledge, or resources..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="goals">What do you hope to gain from your GIC membership?</label>
+                <textarea id="goals" name="goals" placeholder="Networking, professional development, industry knowledge, etc."></textarea>
+            </div>
+            
+            <!-- VOLUNTEER & PARTICIPATION -->
+            <h2 class="section-title">Volunteer & Participation</h2>
+            
+            <div class="form-group">
+                <label>Are you interested in volunteering for GIC events or initiatives?</label>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" id="volunteer1" name="volunteerInterest" value="Yes">
+                        <label for="volunteer1">Yes, I'm interested</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="volunteer2" name="volunteerInterest" value="Maybe">
+                        <label for="volunteer2">Maybe, tell me more</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="volunteer3" name="volunteerInterest" value="No">
+                        <label for="volunteer3">Not at this time</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>How would you prefer to participate in GIC activities?</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="participation1" name="participationPreference" value="In_Person_Events">
+                        <label for="participation1">In-person events and meetings</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="participation2" name="participationPreference" value="Virtual_Events">
+                        <label for="participation2">Virtual/online events</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="participation3" name="participationPreference" value="Committee_Work">
+                        <label for="participation3">Committee work</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="participation4" name="participationPreference" value="Networking">
+                        <label for="participation4">Networking opportunities</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="participation5" name="participationPreference" value="Educational_Programs">
+                        <label for="participation5">Educational programs/workshops</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ADDITIONAL INFORMATION -->
+            <h2 class="section-title">Additional Information</h2>
+            
+            <div class="form-group">
+                <label for="additionalComments">Is there anything else you'd like us to know?</label>
+                <textarea id="additionalComments" name="additionalComments" placeholder="Share any additional thoughts, questions, or information..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" name="privacyConsent" required style="width: auto; margin-right: 10px;">
+                    I consent to GIC using my information for membership purposes and communications <span class="required">*</span>
+                </label>
+            </div>
+            
+            <button type="submit" class="submit-button">Submit Profile</button>
+        </form>
+    </div>
+    
+    <script>
+        // Pre-fill demo data for locked fields
+        document.getElementById('firstName').value = 'John';
+        document.getElementById('lastName').value = 'Doe';
+        document.getElementById('email').value = 'john.doe@example.com';
+        
+        // Form submission handler
+        document.getElementById('memberProfileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const formData = new FormData(this);
+            const data = {};
+            
+            // Handle checkboxes
+            const committees = [];
+            const participationPrefs = [];
+            
+            formData.forEach((value, key) => {
+                if (key === 'committeeInterest') {
+                    committees.push(value);
+                } else if (key === 'participationPreference') {
+                    participationPrefs.push(value);
+                } else {
+                    data[key] = value;
+                }
+            });
+            
+            data.committeeInterest = committees;
+            data.participationPreference = participationPrefs;
+            
+            // Display success message
+            alert('Thank you for completing your member profile! Your information has been submitted successfully.');
+            
+            // Log data (in production, this would be sent to a server)
+            console.log('Form Data:', data);
+        });
+    </script>
+</body>
+</html>
